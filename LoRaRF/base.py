@@ -52,6 +52,7 @@ class LoRaGpio:
             return request.get_value(self.offset)
 
     def monitor(self, callback, timeout: float):
+        self.seqno = 0 #reset the sequence number, as this is not a global number but the number in each line request
         t = time.time()
         with gpiod.request_lines(
             self.chip,
