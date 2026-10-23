@@ -709,7 +709,8 @@ class SX127x(BaseLoRa) :
     def snr(self) -> float :
 
         # get signal to noise ratio (SNR) of last incoming package
-        return self.readRegister(self.REG_PKT_SNR_VALUE) / 4.0
+        val =  self.readRegister(self.REG_PKT_SNR_VALUE)
+        return val/4. if val<128 else (val-256)/4.
 
 ### INTERRUPT HANDLER METHODS ###
 
@@ -803,9 +804,9 @@ class SX127x(BaseLoRa) :
     def _transfer(self, address: int, data: int) -> int :
 
         buf = [address, data]
-        self._cs.output(LoRaGpio.LOW)
+        if self._cs is not None: self._cs.output(LoRaGpio.LOW)
         feedback = self._spi.transfer(buf)
-        self._cs.output(LoRaGpio.HIGH)
+        if self._cs is not None: self._cs.output(LoRaGpio.HIGH)
         if (len(feedback) == 2) :
             return int(feedback[1])
         return -1
