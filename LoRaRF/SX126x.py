@@ -461,6 +461,11 @@ class SX126x(BaseLoRa) :
             paDutyCycle = 0x00
             hpMax = 0x03
             power = 0x0F
+        elif version == self.TX_POWER_SX1262 :
+            # SX1262 supports configurable TX power below 14 dBm
+            paDutyCycle = 0x02
+            hpMax = 0x02
+            power = txPower
         else : return
 
         # set power amplifier and TX power configuration
